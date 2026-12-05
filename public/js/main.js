@@ -18,8 +18,8 @@
   const THEME = {
     key: 'theme',
     colors: {
-      light: '#f7f3ea',
-      dark: '#12140f',
+      light: '#faf9f6',
+      dark: '#111111',
     },
   };
 
@@ -57,7 +57,8 @@
   }
 
   /**
-   * Wire up the theme switch and follow the system preference when the
+   * Wire up the theme switch. Dark is the publication default; a stored
+   * preference always wins. A dark system preference is followed when the
    * visitor has not chosen a theme explicitly.
    */
   function initializeTheme() {
@@ -79,8 +80,8 @@
         /* Ignore unavailable storage. */
       }
 
-      if (!stored) {
-        applyTheme(event.matches ? 'dark' : 'light', false);
+      if (!stored && event.matches) {
+        applyTheme('dark', false);
       }
     };
 

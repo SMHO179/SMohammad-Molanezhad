@@ -66,7 +66,7 @@ ${canonicalTags}  <meta property="og:type" content="${ogType}">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="${escapeHtml(pageTitle)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="theme-color" content="#f7f3ea">
+  <meta name="theme-color" content="#111111">
   <link rel="icon" href="/images/logo.png" type="image/png" sizes="460x460">
   <link rel="apple-touch-icon" href="/images/logo.png">
   <script>
@@ -75,13 +75,12 @@ ${canonicalTags}  <meta property="og:type" content="${ogType}">
 
       try {
         const stored = localStorage.getItem('theme');
-        const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        const theme = stored === 'dark' || stored === 'light' ? stored : system;
+        const theme = stored === 'dark' || stored === 'light' ? stored : 'dark';
         document.documentElement.dataset.theme = theme;
         document.querySelector('meta[name="theme-color"]')
-          .setAttribute('content', theme === 'dark' ? '#12140f' : '#f7f3ea');
+          .setAttribute('content', theme === 'dark' ? '#111111' : '#faf9f6');
       } catch {
-        /* Keep the light default. */
+        /* Keep the dark default. */
       }
     })();
   </script>
@@ -94,12 +93,12 @@ ${canonicalTags}  <meta property="og:type" content="${ogType}">
   <script src="/js/main.js" defer></script>
 ${extraHeadHtml}</head>
 
-<body>
+<body data-page="${isHome ? 'home' : 'article'}">
   <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
 
   <header class="masthead">
     <div class="container masthead__inner">
-      <a class="brand" href="/" aria-label="${escapeHtml(site.title)} — صفحه‌ی اصلی">
+      <a class="brand" href="/"${isHome ? ' aria-current="page"' : ''} aria-label="${escapeHtml(site.title)} — صفحه‌ی اصلی">
         <img class="brand__logo" src="/images/logo.png" alt="" aria-hidden="true" width="40" height="40">
         <span class="brand__text">
           <span class="brand__name">${escapeHtml(site.title)}</span>
@@ -109,12 +108,12 @@ ${extraHeadHtml}</head>
 
       <div class="masthead__tools">
         <nav class="nav" aria-label="ناوبری اصلی">
-          <a href="${navPrefix}#posts">نوشته‌ها</a>
+          <a href="${navPrefix}#posts"${isHome ? '' : ' aria-current="page"'}>نوشته‌ها</a>
           <a href="${navPrefix}#about">درباره</a>
           <a href="#contact">ارتباط</a>
         </nav>
 
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="فعال کردن حالت تاریک" title="فعال کردن حالت تاریک">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="فعال کردن حالت روشن" title="فعال کردن حالت روشن">
           <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"/>
           </svg>
