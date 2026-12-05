@@ -2,6 +2,7 @@
   'use strict';
 
   const masthead = document.querySelector('.masthead');
+  const progressBar = document.getElementById('scrollProgress');
   const navToggle = document.getElementById('navToggle');
   const navToggleLabel = document.getElementById('navToggleLabel');
   const navPanel = document.getElementById('navPanel');
@@ -106,6 +107,19 @@
     });
   };
 
+  const updateScrollChrome = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${progress})`;
+    }
+
+    if (masthead) {
+      masthead.classList.toggle('is-scrolled', window.scrollY > 8);
+    }
+  };
+
   let scrollTicking = false;
 
   const onScroll = () => {
@@ -114,6 +128,7 @@
 
     window.requestAnimationFrame(() => {
       updateActiveLink();
+      updateScrollChrome();
       scrollTicking = false;
     });
   };
@@ -121,6 +136,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
   updateActiveLink();
+  updateScrollChrome();
 
   /* ------------------------------------------------------------------------
      Reveal on scroll
@@ -146,7 +162,12 @@
       }
     );
 
-    revealItems.forEach(item => observer.observe(item));
+    revealItems.forEach((item, index) => {
+      if (!item.closest('.hero') && !item.style.getPropertyValue('--reveal-delay')) {
+        item.style.setProperty('--reveal-delay', `${(index % 4) * 65}ms`);
+      }
+      observer.observe(item);
+    });
   }
 
   /* ------------------------------------------------------------------------

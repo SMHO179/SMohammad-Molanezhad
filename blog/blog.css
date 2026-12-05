@@ -5,11 +5,11 @@
 
 :root {
   /* Nord code surfaces */
-  --code-bg: #242932;
-  --code-toolbar: #3b4252;
-  --code-border: #4c566a;
-  --code-inline-bg: #3b4252;
-  --code-inline-border: #4c566a;
+  --code-bg: #171c24;
+  --code-toolbar: #272e39;
+  --code-border: #3f4959;
+  --code-inline-bg: #272e39;
+  --code-inline-border: #3f4959;
   --code-fg: #eceff4;
   --code-muted: #a3adbb;
 
@@ -42,7 +42,7 @@
    -------------------------------------------------------------------------- */
 
 .intro {
-  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3rem, 6vw, 4.5rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3rem);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -59,7 +59,7 @@
 
 .intro__title {
   margin-top: 1rem;
-  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-size: clamp(2rem, 4vw, 3.2rem);
   letter-spacing: -.02em;
 }
 
@@ -131,7 +131,7 @@
    -------------------------------------------------------------------------- */
 
 .index {
-  padding-block: clamp(3rem, 7vw, 5.5rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem);
 }
 
 .index__head {
@@ -145,7 +145,7 @@
 }
 
 .index__title {
-  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-size: clamp(1.7rem, 2.5vw, 2.2rem);
 }
 
 .index__meta {
@@ -171,7 +171,7 @@
   grid-template-columns: 3rem minmax(0, 1fr) auto;
   gap: .5rem 1.5rem;
   align-items: start;
-  padding-block: clamp(1.4rem, 3vw, 2.1rem);
+  padding-block: clamp(1rem, 2vw, 1.5rem);
   transition: color .16s ease;
 }
 
@@ -197,14 +197,14 @@
 }
 
 .entry__title {
-  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
   font-weight: 900;
   line-height: 1.5;
   transition: color .16s ease;
 }
 
 .entry--lead .entry__title {
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
 }
 
 .entry__desc {
@@ -254,7 +254,7 @@
    -------------------------------------------------------------------------- */
 
 .article {
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: clamp(1.75rem, 3.5vw, 3rem);
 }
 
 .article__back {
@@ -282,7 +282,7 @@
 
 .article__header {
   max-width: 52rem;
-  padding-bottom: 2rem;
+  padding-bottom: 1.4rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -308,12 +308,12 @@
 
 .article__title {
   margin-top: 1rem;
-  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-size: clamp(1.85rem, 3.5vw, 2.8rem);
   line-height: 1.35;
 }
 
 .article__lead {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   color: var(--ink-soft);
   font-size: clamp(1rem, 1.6vw, 1.2rem);
   line-height: 2;
@@ -324,7 +324,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: .35rem 1.25rem;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   color: var(--muted);
   font-size: .8125rem;
 }
@@ -400,10 +400,10 @@
 
 .prose {
   max-width: 47rem;
-  margin-top: clamp(2rem, 4vw, 3rem);
+  margin-top: clamp(1.5rem, 2.5vw, 2rem);
   color: var(--ink-soft);
   font-size: 1.0625rem;
-  line-height: 2.1;
+  line-height: 1.85;
 }
 
 .prose > :first-child {
@@ -415,7 +415,7 @@
 .prose h4,
 .prose h5,
 .prose h6 {
-  margin-top: 2.5rem;
+  margin-top: 1.9rem;
   margin-bottom: 1rem;
   color: var(--ink);
   line-height: 1.4;
@@ -441,7 +441,7 @@
 .prose blockquote,
 .prose pre,
 .prose table {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
 }
 
 .prose a {
@@ -673,7 +673,7 @@
 }
 
 .error__title {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   font-size: clamp(1.8rem, 4vw, 2.6rem);
 }
 

@@ -187,7 +187,7 @@ ${canonicalTags}  <meta property="og:type" content="${ogType}">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="${escapeHtml(pageTitle)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="theme-color" content="#2E3440">
+  <meta name="theme-color" content="#1D222B">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/Arad-VF.woff2" as="font" type="font/woff2" crossorigin>
@@ -203,6 +203,7 @@ ${canonicalTags}  <meta property="og:type" content="${ogType}">
       .reveal {
         opacity: 1 !important;
         transform: none !important;
+        filter: none !important;
       }
     </style>
   </noscript>
@@ -211,6 +212,8 @@ ${canonicalTags}  <meta property="og:type" content="${ogType}">
 ${extraHeadHtml}</head>
 
 <body data-page="${isHome ? 'blog-home' : 'blog-post'}">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
 ${masthead()}
 
   <main id="main-content" dir="rtl" lang="fa">
@@ -245,7 +248,7 @@ export function renderHome({ site, posts, siteUrl }) {
         : '';
       const tags = tagsMarkup(post.tags, 'entry__tags', 'entry__tag');
 
-      return `        <article class="entry${isLead ? ' entry--lead' : ''}">
+      return `        <article class="entry reveal${isLead ? ' entry--lead' : ''}">
           <a class="entry__link" href="${BLOG_BASE}/${post.slugUri}/">
             <span class="entry__num" aria-hidden="true">${number}</span>
             <div class="entry__body">
@@ -269,7 +272,7 @@ export function renderHome({ site, posts, siteUrl }) {
     isHome: true,
     content: `    <section id="about" class="intro" aria-labelledby="intro-title">
       <div class="container intro__grid">
-        <div class="intro__main">
+        <div class="intro__main reveal">
           <p class="eyebrow">وبلاگ شخصی</p>
           <h1 id="intro-title" class="intro__title">${escapeHtml(site.title)}</h1>
           <p class="intro__lead">${escapeHtml(site.description)}</p>
@@ -278,7 +281,7 @@ export function renderHome({ site, posts, siteUrl }) {
             ${latestAction}
           </div>
         </div>
-        <aside class="intro__aside" aria-label="درباره‌ی این دفتر">
+        <aside class="intro__aside reveal" aria-label="درباره‌ی این دفتر">
           <p class="aside__label">درباره‌ی این دفتر</p>
           <p class="aside__text">
             اینجا یادداشت‌هایی از مسیر یادگیری، تجربه‌های کار با ابزارها و
@@ -292,7 +295,7 @@ export function renderHome({ site, posts, siteUrl }) {
 
     <section id="posts" class="index" aria-labelledby="index-title">
       <div class="container">
-        <div class="index__head">
+        <div class="index__head reveal">
           <h2 id="index-title" class="index__title">نوشته‌ها</h2>
           <p class="index__meta">${count} یادداشت <span aria-hidden="true">·</span> از تازه به قدیم</p>
         </div>
@@ -364,7 +367,7 @@ export function renderPost({ site, post, siteUrl, prev, next }) {
           <a href="${BLOG_BASE}/"><span class="article__back-arrow" aria-hidden="true">→</span> فهرست نوشته‌ها</a>
         </nav>
 
-        <header class="article__header">
+        <header class="article__header reveal">
           <p class="article__kicker">
             <span class="article__kind">یادداشت</span>
             <span class="article__kicker-sep" aria-hidden="true">/</span>
@@ -378,11 +381,11 @@ export function renderPost({ site, post, siteUrl, prev, next }) {
           </div>
         </header>
 
-        <div class="prose">
+        <div class="prose reveal">
 ${post.html}
         </div>
 
-        <footer class="article__footer">
+        <footer class="article__footer reveal">
           <p class="endmark">پایان یادداشت</p>
           ${pagerMarkup}
         </footer>
@@ -399,7 +402,7 @@ export function renderNotFound({ site }) {
     isHome: false,
     extraHead: '  <meta name="robots" content="noindex">',
     content: `    <div class="container">
-      <section class="error" aria-labelledby="error-title">
+      <section class="error reveal" aria-labelledby="error-title">
         <p class="error__code" aria-hidden="true">۴۰۴</p>
         <h1 id="error-title" class="error__title">صفحه پیدا نشد</h1>
         <p class="error__text">

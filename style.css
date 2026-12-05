@@ -25,11 +25,11 @@
   color-scheme: dark;
 
   /* Polar night / snowstorm */
-  --bg: #2e3440;
-  --bg-raised: #3b4252;
+  --bg: #1d222b;
+  --bg-raised: #272e39;
   --ink: #eceff4;
   --ink-soft: #d8dee9;
-  --muted: #a3adbb;
+  --muted: #8f9bab;
 
   /* Frost accent */
   --accent: #88c0d0;
@@ -37,11 +37,11 @@
   --accent-line: #5e81ac;
 
   /* Hairlines */
-  --rule: #434c5e;
-  --rule-strong: #4c566a;
+  --rule: #333b49;
+  --rule-strong: #3f4959;
 
-  --masthead-bg: #2e3440;
-  --selection-ink: #2e3440;
+  --masthead-bg: #1d222b;
+  --selection-ink: #1d222b;
 
   /* Type */
   --font-body: "Arad", "Vazirmatn", "IRANSansX", Tahoma, "Segoe UI", sans-serif;
@@ -49,11 +49,11 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
 
   /* Layout and rhythm */
-  --container: 1200px;
-  --gutter: clamp(1.25rem, 5vw, 3rem);
-  --masthead-h: 4.5rem;
-  --section-space: clamp(4rem, 8vw, 7rem);
-  --label-size: .6875rem;
+  --container: 1080px;
+  --gutter: clamp(1rem, 3.5vw, 2rem);
+  --masthead-h: 3.75rem;
+  --section-space: clamp(2.5rem, 5vw, 4rem);
+  --label-size: .625rem;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -230,9 +230,105 @@ p {
   line-height: 1.9;
 }
 
-/* Reveal hooks are kept for compatibility; content stays visible at all times. */
+/* --------------------------------------------------------------------------
+   Advanced motion — scroll reveals, entrance choreography, progress
+   -------------------------------------------------------------------------- */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(.985);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes line-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 .reveal {
+  opacity: 0;
+  transform: translateY(18px) scale(.99);
+  filter: blur(5px);
+  transition:
+    opacity .75s cubic-bezier(.2, .7, .2, 1),
+    transform .75s cubic-bezier(.16, 1, .3, 1),
+    filter .75s ease;
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.reveal.is-visible {
   opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* The hero enters as one sequence instead of a single fade. */
+.hero .reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.hero__intro .eyebrow,
+.hero__title,
+.hero__role,
+.hero__lead,
+.hero__aside,
+.hero .actions .action {
+  animation: rise-in .85s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.hero__intro .eyebrow { animation-delay: .04s; }
+.hero__title { animation-delay: .12s; }
+.hero__role { animation-delay: .24s; }
+.hero__aside { animation-delay: .18s; }
+.hero__lead { animation-delay: .32s; }
+.hero .actions .action:nth-child(1) { animation-delay: .42s; }
+.hero .actions .action:nth-child(2) { animation-delay: .5s; }
+
+.eyebrow::before {
+  transform-origin: inline-start center;
+  animation: line-grow .6s ease-out .2s both;
+}
+
+/* A hairline progress bar follows the document scroll. */
+.scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 300;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-line), var(--accent));
+  transform: scaleX(0);
+  transform-origin: inline-start center;
+  transition: transform .1s linear;
+  pointer-events: none;
+}
+
+.masthead.is-scrolled {
+  border-bottom-color: var(--accent-line);
+}
+
+/* Small, deliberate hover feedback. */
+.intro__aside,
+.project,
+.entry {
+  transition: transform .28s cubic-bezier(.16, 1, .3, 1), border-color .28s ease;
+}
+
+.intro__aside:hover,
+.project:hover,
+.entry:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-line);
 }
 
 /* --------------------------------------------------------------------------
@@ -431,7 +527,7 @@ p {
    -------------------------------------------------------------------------- */
 
 .hero {
-  padding-block: clamp(4rem, 9vw, 8rem) clamp(3.5rem, 7vw, 6rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3rem);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -441,8 +537,8 @@ p {
   grid-template-areas:
     "intro aside"
     "body aside";
-  column-gap: clamp(2rem, 6vw, 6rem);
-  row-gap: clamp(1.75rem, 3.5vw, 3rem);
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  row-gap: clamp(1.25rem, 2.5vw, 2rem);
   align-items: end;
 }
 
@@ -464,9 +560,9 @@ p {
 }
 
 .hero__title {
-  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  margin-top: .9rem;
   color: var(--ink);
-  font-size: clamp(3.6rem, 9.5vw, 8rem);
+  font-size: clamp(3rem, 8vw, 6rem);
   font-weight: 400;
   line-height: .95;
   letter-spacing: -.04em;
@@ -479,7 +575,7 @@ p {
 }
 
 .hero__role {
-  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  margin-top: 1rem;
   color: var(--ink-soft);
   font-size: clamp(.95rem, 1.3vw, 1.1rem);
   font-weight: 500;
@@ -623,7 +719,7 @@ p {
 .section__grid {
   display: grid;
   grid-template-columns: minmax(0, .34fr) minmax(0, 1fr);
-  gap: clamp(2.5rem, 7vw, 6rem);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
   align-items: start;
 }
 
@@ -637,7 +733,7 @@ p {
 .section__title {
   margin-top: .9rem;
   color: var(--ink);
-  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -.03em;
@@ -729,7 +825,7 @@ p {
   grid-template-columns: 2.25rem minmax(0, 1fr) auto;
   gap: .5rem 1.5rem;
   align-items: baseline;
-  padding-block: clamp(1rem, 2.5vw, 1.4rem);
+  padding-block: .7rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -780,7 +876,7 @@ p {
   grid-template-columns: 2.25rem minmax(0, 1fr) auto;
   gap: .5rem clamp(1rem, 3vw, 2.5rem);
   align-items: start;
-  padding-block: clamp(1.6rem, 3vw, 2.4rem);
+  padding-block: clamp(1.1rem, 2vw, 1.6rem);
 }
 
 .project__num {
@@ -797,7 +893,7 @@ p {
   align-items: baseline;
   gap: .6rem;
   color: var(--ink);
-  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: -.02em;
@@ -887,7 +983,7 @@ p {
 
 .github__handle {
   color: var(--ink);
-  font-size: clamp(1.5rem, 4.2vw, 3rem);
+  font-size: clamp(1.35rem, 3.2vw, 2.3rem);
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -.03em;
@@ -926,7 +1022,7 @@ p {
   grid-template-columns: 7rem minmax(0, 1fr) auto;
   gap: 1rem;
   align-items: center;
-  padding-block: 1.15rem;
+  padding-block: .85rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -1026,8 +1122,8 @@ p {
 .footer__top {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(8rem, .5fr) minmax(0, .85fr);
-  gap: clamp(2rem, 5vw, 4rem);
-  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .footer__name {
@@ -1172,7 +1268,7 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: .5rem 1.5rem;
-  padding-block: 1.25rem 2rem;
+  padding-block: .9rem 1.5rem;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: .6875rem;
@@ -1245,7 +1341,7 @@ p {
   }
 
   .hero__title {
-    font-size: clamp(3.4rem, 8.8vw, 6.6rem);
+    font-size: clamp(3rem, 7.5vw, 5.5rem);
   }
 }
 
@@ -1376,7 +1472,7 @@ p {
   }
 
   .hero {
-    padding-block: clamp(3rem, 8vw, 5rem) clamp(3rem, 7vw, 4.5rem);
+    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2rem, 4vw, 3rem);
   }
 
   .hero__grid {
@@ -1385,12 +1481,12 @@ p {
       "intro"
       "aside"
       "body";
-    row-gap: clamp(1.75rem, 4vw, 2.5rem);
+    row-gap: clamp(1.25rem, 2.5vw, 1.75rem);
     align-items: start;
   }
 
   .hero__title {
-    font-size: clamp(3.4rem, 11vw, 5.5rem);
+    font-size: clamp(2.9rem, 9.5vw, 4.8rem);
   }
 
   .hero__aside {
@@ -1448,7 +1544,7 @@ p {
   }
 
   .section__title {
-    font-size: clamp(2rem, 5vw, 2.5rem);
+    font-size: clamp(1.7rem, 4vw, 2.15rem);
   }
 
   .about__columns {
@@ -1538,7 +1634,7 @@ p {
   }
 
   .hero__title {
-    font-size: clamp(3rem, 12.5vw, 4.2rem);
+    font-size: clamp(2.7rem, 11vw, 3.8rem);
   }
 
   .hero__aside {
@@ -1638,5 +1734,11 @@ p {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }
