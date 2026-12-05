@@ -1,9 +1,8 @@
 /* ==========================================================================
    Mohammad Hesam — Backend Developer
 
-   Modern editorial visual system. Dark paper by default with a warm,
-   light alternative. Every colour, type and spacing decision is a token
-   in the block below so the two themes stay in step.
+   Minimal Nord dark visual system. One palette, one typeface (Arad),
+   and hairline separators. Every colour and type decision is a token below.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -11,42 +10,42 @@
    -------------------------------------------------------------------------- */
 
 @font-face {
-  font-family: "AradVF";
-  src: url("assets/fonts/AradVF.woff2") format("woff2");
+  font-family: "Arad";
+  src: url("assets/fonts/Arad-VF.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
 }
 
 /* --------------------------------------------------------------------------
-   2. Tokens
+   2. Tokens — Nord (dark only)
    -------------------------------------------------------------------------- */
 
 :root {
   color-scheme: dark;
 
-  /* Paper and ink */
-  --bg: #11140f;
-  --bg-raised: #171a15;
-  --ink: #f1eee5;
-  --ink-soft: #d0ccc0;
-  --muted: #969488;
+  /* Polar night / snowstorm */
+  --bg: #2e3440;
+  --bg-raised: #3b4252;
+  --ink: #eceff4;
+  --ink-soft: #d8dee9;
+  --muted: #a3adbb;
 
-  /* Restrained warm accent */
-  --accent: #cdbfa2;
-  --accent-strong: #ece1c9;
-  --accent-line: #56503f;
+  /* Frost accent */
+  --accent: #88c0d0;
+  --accent-strong: #e5e9f0;
+  --accent-line: #5e81ac;
 
   /* Hairlines */
-  --rule: #2c2f28;
-  --rule-strong: #474b41;
+  --rule: #434c5e;
+  --rule-strong: #4c566a;
 
-  --masthead-bg: #11140f;
-  --selection-ink: #11140f;
+  --masthead-bg: #2e3440;
+  --selection-ink: #2e3440;
 
   /* Type */
-  --font-body: "AradVF", "Vazirmatn", "IRANSansX", Tahoma, "Segoe UI", sans-serif;
-  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --font-body: "Arad", "Vazirmatn", "IRANSansX", Tahoma, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
 
   /* Layout and rhythm */
@@ -60,29 +59,6 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-
-  /* Paper and ink */
-  --bg: #f7f3ea;
-  --bg-raised: #efe9dc;
-  --ink: #1b1c18;
-  --ink-soft: #40433a;
-  --muted: #6e7067;
-
-  /* Restrained warm accent */
-  --accent: #6b5a3a;
-  --accent-strong: #40341f;
-  --accent-line: #c7bda5;
-
-  /* Hairlines */
-  --rule: #ded8ca;
-  --rule-strong: #c5bead;
-
-  --masthead-bg: #f7f3ea;
-  --selection-ink: #f7f3ea;
 }
 
 /* --------------------------------------------------------------------------
@@ -393,42 +369,6 @@ p {
   height: 1rem;
   flex: none;
   color: var(--accent);
-}
-
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  flex: none;
-  color: var(--muted);
-  transition: color .15s ease;
-}
-
-.theme-toggle:hover {
-  color: var(--accent);
-}
-
-.theme-toggle__icon {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-
-.theme-toggle__icon--sun {
-  display: block;
-}
-
-.theme-toggle__icon--moon {
-  display: none;
-}
-
-:root[data-theme="light"] .theme-toggle__icon--sun {
-  display: none;
-}
-
-:root[data-theme="light"] .theme-toggle__icon--moon {
-  display: block;
 }
 
 .nav-toggle {

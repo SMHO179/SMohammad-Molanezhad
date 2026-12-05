@@ -62,21 +62,6 @@ function masthead() {
           <span class="masthead__blog-label">وبلاگ من</span>
         </a>
 
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode"
-          title="Switch to light mode">
-          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.2"></circle>
-            <path
-              d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6">
-            </path>
-          </svg>
-          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"></path>
-          </svg>
-        </button>
-
         <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navPanel"
           aria-label="Open menu">
           <span class="nav-toggle__label" id="navToggleLabel">Menu</span>
@@ -202,34 +187,16 @@ ${canonicalTags}  <meta property="og:type" content="${ogType}">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="${escapeHtml(pageTitle)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="theme-color" content="#11140F">
+  <meta name="theme-color" content="#2E3440">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/AradVF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Arad-VF.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/blog/blog.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const meta = document.querySelector('meta[name="theme-color"]');
-
-      try {
-        const stored = localStorage.getItem('theme');
-        root.dataset.theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
-      } catch {
-        root.dataset.theme = 'dark';
-      }
-
-      if (meta) {
-        meta.setAttribute('content', root.dataset.theme === 'light' ? '#F7F3EA' : '#11140F');
-      }
-    })();
-  </script>
 
   <noscript>
     <style>

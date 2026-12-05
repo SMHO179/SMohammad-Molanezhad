@@ -1,51 +1,13 @@
 (() => {
   'use strict';
 
-  const root = document.documentElement;
   const masthead = document.querySelector('.masthead');
-  const themeToggle = document.getElementById('themeToggle');
-  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   const navToggle = document.getElementById('navToggle');
   const navToggleLabel = document.getElementById('navToggleLabel');
   const navPanel = document.getElementById('navPanel');
   const toast = document.getElementById('toast');
   const toastText = document.getElementById('toastText');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  /* ------------------------------------------------------------------------
-     Theme
-     ------------------------------------------------------------------------ */
-
-  const syncThemeUI = () => {
-    const isDark = root.dataset.theme !== 'light';
-    const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-
-    if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', isDark ? '#11140F' : '#F7F3EA');
-    }
-
-    if (themeToggle) {
-      themeToggle.setAttribute('aria-label', label);
-      themeToggle.setAttribute('title', label);
-    }
-  };
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-      root.dataset.theme = next;
-
-      try {
-        localStorage.setItem('theme', next);
-      } catch {
-        /* Storage can be unavailable; the theme still works for this session. */
-      }
-
-      syncThemeUI();
-    });
-  }
-
-  syncThemeUI();
 
   /* ------------------------------------------------------------------------
      Mobile navigation

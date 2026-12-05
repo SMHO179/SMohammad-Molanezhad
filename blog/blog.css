@@ -1,39 +1,29 @@
 /* ==========================================================================
    Blog — content styles for the unified personal site.
-   Inherits the profile's tokens, typography, masthead, footer and theme.
+   Inherits the profile's tokens, typography, masthead and Nord dark theme.
    ========================================================================== */
 
 :root {
-  /* Code surfaces, derived from the profile's neutral palette. */
-  --code-bg: var(--bg-raised);
-  --code-toolbar: var(--bg-raised);
-  --code-border: var(--rule-strong);
-  --code-inline-bg: var(--bg-raised);
-  --code-inline-border: var(--rule-strong);
-  --code-fg: var(--ink);
-  --code-muted: var(--muted);
+  /* Nord code surfaces */
+  --code-bg: #242932;
+  --code-toolbar: #3b4252;
+  --code-border: #4c566a;
+  --code-inline-bg: #3b4252;
+  --code-inline-border: #4c566a;
+  --code-fg: #eceff4;
+  --code-muted: #a3adbb;
 
-  --hl-keyword: #a9d7b9;
-  --hl-string: #e0c68d;
-  --hl-title: #b9cfe4;
-  --hl-comment: #7d8f84;
-  --hl-number: #d8adc5;
-  --hl-variable: #e3b991;
-  --hl-type: #9fd4d0;
+  /* Nord aurora syntax palette */
+  --hl-keyword: #81a1c1;
+  --hl-string: #a3be8c;
+  --hl-title: #88c0d0;
+  --hl-comment: #7b88a1;
+  --hl-number: #b48ead;
+  --hl-variable: #d08770;
+  --hl-type: #8fbcbb;
 }
 
-:root[data-theme="light"] {
-  --hl-keyword: #2f5a73;
-  --hl-string: #7a5c2e;
-  --hl-title: #365f79;
-  --hl-comment: #8c8b83;
-  --hl-number: #7a4560;
-  --hl-variable: #8a5a35;
-  --hl-type: #2c6662;
-}
-
-/* The profile's display serif is for Latin headings. Blog headings are
-   Persian, so they use the shared Arad face with the same type scale. */
+/* One typeface everywhere: the shared Arad variable font. */
 .intro__title,
 .index__title,
 .article__title,
@@ -581,8 +571,8 @@
 }
 
 .copy-button[data-state="error"] {
-  color: #d98b8b;
-  border-color: #8b4a4a;
+  color: #bf616a;
+  border-color: #4c566a;
 }
 
 .code-body {
@@ -656,7 +646,7 @@
 .hljs-class .hljs-title,
 .hljs-built_in { color: var(--hl-type); }
 .hljs-meta { color: var(--code-muted); }
-.hljs-deletion { color: #d98b8b; }
+.hljs-deletion { color: #bf616a; }
 
 /* --------------------------------------------------------------------------
    Empty state and 404
