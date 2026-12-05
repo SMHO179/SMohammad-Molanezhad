@@ -4,23 +4,23 @@
    ========================================================================== */
 
 :root {
-  /* Nord code surfaces */
-  --code-bg: #171c24;
-  --code-toolbar: #272e39;
-  --code-border: #3f4959;
-  --code-inline-bg: #272e39;
-  --code-inline-border: #3f4959;
-  --code-fg: #eceff4;
-  --code-muted: #a3adbb;
+  /* Monochrome code surfaces */
+  --code-bg: #12151c;
+  --code-toolbar: #1d232e;
+  --code-border: #384052;
+  --code-inline-bg: #1d232e;
+  --code-inline-border: #384052;
+  --code-fg: #f0f3f8;
+  --code-muted: #8b93a1;
 
-  /* Nord aurora syntax palette */
-  --hl-keyword: #81a1c1;
-  --hl-string: #a3be8c;
-  --hl-title: #88c0d0;
-  --hl-comment: #7b88a1;
-  --hl-number: #b48ead;
-  --hl-variable: #d08770;
-  --hl-type: #8fbcbb;
+  /* Monochrome syntax ramp */
+  --hl-keyword: #9aa4b8;
+  --hl-string: #c6cfda;
+  --hl-title: #f0f3f8;
+  --hl-comment: #5e6674;
+  --hl-number: #b4bdc9;
+  --hl-variable: #8f9bab;
+  --hl-type: #a7b1bd;
 }
 
 /* One typeface everywhere: the shared Arad variable font. */
@@ -42,14 +42,14 @@
    -------------------------------------------------------------------------- */
 
 .intro {
-  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3rem);
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem);
   border-bottom: 1px solid var(--rule);
 }
 
 .intro__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(15rem, .8fr);
-  gap: clamp(2rem, 6vw, 5rem);
+  gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
 }
 
@@ -68,7 +68,7 @@
   margin-top: 1rem;
   color: var(--ink-soft);
   font-size: clamp(1rem, 1.5vw, 1.2rem);
-  line-height: 2;
+  line-height: 1.8;
 }
 
 .intro__actions {
@@ -76,7 +76,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 2rem;
-  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
 .action__arrow {
@@ -89,7 +89,7 @@
 }
 
 .intro__aside {
-  padding: 1.5rem;
+  padding: 1.25rem;
   background: var(--bg-raised);
   border: 1px solid var(--rule);
   border-radius: 2px;
@@ -131,7 +131,7 @@
    -------------------------------------------------------------------------- */
 
 .index {
-  padding-block: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .index__head {
@@ -171,7 +171,7 @@
   grid-template-columns: 3rem minmax(0, 1fr) auto;
   gap: .5rem 1.5rem;
   align-items: start;
-  padding-block: clamp(1rem, 2vw, 1.5rem);
+  padding-block: clamp(.8rem, 1.6vw, 1.2rem);
   transition: color .16s ease;
 }
 
@@ -254,11 +254,11 @@
    -------------------------------------------------------------------------- */
 
 .article {
-  padding-block: clamp(1.75rem, 3.5vw, 3rem);
+  padding-block: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .article__back {
-  margin-bottom: clamp(2rem, 4vw, 3rem);
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .article__back a {
@@ -571,8 +571,8 @@
 }
 
 .copy-button[data-state="error"] {
-  color: #bf616a;
-  border-color: #4c566a;
+  color: #9aa4b8;
+  border-color: #4e5668;
 }
 
 .code-body {
@@ -646,7 +646,7 @@
 .hljs-class .hljs-title,
 .hljs-built_in { color: var(--hl-type); }
 .hljs-meta { color: var(--code-muted); }
-.hljs-deletion { color: #bf616a; }
+.hljs-deletion { color: #8b93a1; }
 
 /* --------------------------------------------------------------------------
    Empty state and 404
