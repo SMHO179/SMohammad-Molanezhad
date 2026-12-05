@@ -1,14 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
   "redirects": [
     {
-      "source": "/blog",
-      "destination": "https://blog-sand-six-28.vercel.app/",
+      "source": "/posts",
+      "destination": "/blog",
       "permanent": true
     },
     {
-      "source": "/blog/",
-      "destination": "https://blog-sand-six-28.vercel.app/",
+      "source": "/posts/:path*",
+      "destination": "/blog/:path*",
       "permanent": true
     }
   ]

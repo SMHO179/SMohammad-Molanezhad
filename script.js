@@ -289,4 +289,61 @@
   if (year) {
     year.textContent = String(new Date().getFullYear());
   }
+
+  /* ------------------------------------------------------------------------
+     Blog code blocks — copy buttons (Markdown renderer adds .code-block).
+     Uses the same clipboard helper as the email copy button above.
+     ------------------------------------------------------------------------ */
+
+  const COPY_LABELS = {
+    idle: 'کپی',
+    copying: 'در حال کپی…',
+    success: 'کپی شد!',
+    error: 'خطا در کپی!',
+  };
+  const COPY_RESET_DELAY = 1800;
+
+  const setCopyState = (button, state) => {
+    window.clearTimeout(button.copyResetTimer);
+    button.dataset.state = state;
+    button.textContent = COPY_LABELS[state];
+    button.setAttribute('aria-label', state === 'idle' ? 'کپی کد' : COPY_LABELS[state]);
+    button.disabled = state === 'copying';
+
+    if (state !== 'copying') {
+      button.copyResetTimer = window.setTimeout(() => {
+        setCopyState(button, 'idle');
+      }, COPY_RESET_DELAY);
+    }
+  };
+
+  document.querySelectorAll('.code-block').forEach((block) => {
+    const toolbar = block.querySelector('.code-toolbar');
+    const code = block.querySelector('code');
+
+    if (!toolbar || !code || toolbar.querySelector('.copy-button')) return;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-button';
+    button.dataset.state = 'idle';
+    button.textContent = COPY_LABELS.idle;
+    button.setAttribute('aria-label', 'کپی کد');
+    button.setAttribute('aria-live', 'polite');
+    toolbar.appendChild(button);
+
+    button.addEventListener('click', async () => {
+      if (button.disabled) return;
+
+      const text = code.textContent.replace(/\n$/, '');
+      if (!text.trim()) {
+        setCopyState(button, 'error');
+        return;
+      }
+
+      setCopyState(button, 'copying');
+      const copied = await copyText(text);
+      setCopyState(button, copied ? 'success' : 'error');
+    });
+  });
 })();

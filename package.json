@@ -1,0 +1,22 @@
+{
+  "name": "smohammad-molanezhad",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal profile website and Persian static blog in one Vercel project",
+  "author": "SMohammad-Molanezhad (https://github.com/SMHO179)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node server.mjs --dev",
+    "build": "node build.mjs",
+    "preview": "npm run build && node server.mjs"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.12.0",
+    "marked": "^18.2.0"
+  }
+}
