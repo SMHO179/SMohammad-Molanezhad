@@ -799,3 +799,74 @@ main[dir="rtl"] {
     padding: 1.15rem;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Persian typesetting refinements
+
+   Arad is a cursive face: negative letter-spacing can break glyph joining,
+   so Persian headings use natural spacing. Persian digits and labels are
+   rendered with Arad first instead of the Latin-only mono face.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --radius: 8px;
+  --radius-sm: 5px;
+}
+
+main[dir="rtl"] h1,
+main[dir="rtl"] h2,
+main[dir="rtl"] h3,
+main[dir="rtl"] h4,
+main[dir="rtl"] h5,
+main[dir="rtl"] h6 {
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+.prose {
+  line-height: 2;
+  hyphens: none;
+  word-break: normal;
+}
+
+.article__lead {
+  line-height: 2.1;
+}
+
+.entry__date,
+.entry__num,
+.article__meta time,
+.error__code,
+.article__kicker,
+.aside__label,
+.tag-list .entry__tag,
+.tag-list .tag {
+  font-family: var(--font-fa), var(--font-mono);
+}
+
+/* Rounded surfaces — same radius language as the portfolio */
+
+.intro__aside,
+.entry--lead,
+.code-block,
+.table-scroll,
+.pager,
+.prose blockquote,
+.prose img {
+  border-radius: var(--radius);
+}
+
+.tag-list .entry__tag,
+.tag-list .tag,
+.copy-button,
+.prose code {
+  border-radius: var(--radius-sm);
+}
+
+.pager {
+  overflow: hidden;
+}
+
+.prose img {
+  overflow: hidden;
+}

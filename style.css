@@ -1736,3 +1736,34 @@ p {
     transform: none !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Rounded-surface system — shared by portfolio and blog
+   -------------------------------------------------------------------------- */
+
+:root {
+  --radius: 8px;
+  --radius-sm: 5px;
+  --radius-lg: 12px;
+}
+
+.brand__mark,
+.masthead__blog,
+.action,
+.copy-btn,
+.footer__support,
+.toast {
+  border-radius: var(--radius-sm);
+}
+
+.portrait,
+.stack-list,
+.project,
+.github__link,
+.tags li {
+  border-radius: var(--radius);
+}
+
+.stack-list {
+  overflow: hidden;
+}
