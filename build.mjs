@@ -15,7 +15,18 @@ const PRODUCTION_URL = 'https://s-mohammad-molanezhad.vercel.app';
 const BLOG_BASE = '/blog';
 
 // Static files that make up the profile site (the root of the unified site).
-const PROFILE_FILES = ['index.html', 'style.css', 'script.js', 'favicon.svg'];
+const PROFILE_FILES = [
+  'index.html',
+  'style.css',
+  'script.js',
+  'favicon.ico',
+  'favicon.svg',
+  'favicon-16x16.png',
+  'favicon-32x32.png',
+  'favicon-48x48.png',
+  'favicon-64x64.png',
+  'apple-touch-icon.png',
+];
 const PROFILE_DIRS = ['assets', 'blog'];
 
 function resolveSiteUrl() {
