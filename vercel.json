@@ -5,6 +5,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/next",
+      "destination": "/next/",
+      "permanent": true
+    },
+    {
       "source": "/posts",
       "destination": "/blog",
       "permanent": true
@@ -13,6 +18,16 @@
       "source": "/posts/:path*",
       "destination": "/blog/:path*",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/next/",
+      "destination": "https://s-mohammad-molanezhad-git-redesign-19c5d2-sm-ohammad-molanezhad.vercel.app/"
+    },
+    {
+      "source": "/next/:path*",
+      "destination": "https://s-mohammad-molanezhad-git-redesign-19c5d2-sm-ohammad-molanezhad.vercel.app/:path*"
     }
   ]
 }
