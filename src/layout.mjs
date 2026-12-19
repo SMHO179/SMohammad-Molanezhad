@@ -6,7 +6,7 @@ import {
   toPersianDigits,
 } from './lib/dates.mjs';
 
-const SITE_NAME = 'Mohammad Hesam';
+const SITE_NAME = 'SMohammad-Molanezhad';
 const EMAIL = 'SMHO11@protonmail.com';
 const BLOG_BASE = '/blog';
 
@@ -35,59 +35,37 @@ function masthead() {
 
   <header class="masthead" id="top">
     <div class="container masthead__inner">
-      <a class="brand" href="/" aria-label="Mohammad Hesam — home">
-        <span class="brand__mark" aria-hidden="true">MH</span>
-        <span class="brand__text">
-          <span class="brand__name">Mohammad Hesam</span>
-          <span class="brand__tag">Backend developer</span>
-        </span>
+      <a class="brand" href="/" aria-label="user@SMHO179 — home">
+        <span class="brand__mark">user@SMHO179</span><span class="brand__tag" aria-hidden="true">:~$</span>
       </a>
 
       <div class="masthead__tools">
         <nav class="nav" aria-label="Primary">
-          <a class="nav-link" href="/#about">About</a>
-          <a class="nav-link" href="/#stack">Stack</a>
-          <a class="nav-link" href="/#projects">Projects</a>
-          <a class="nav-link" href="/#github">GitHub</a>
-          <a class="nav-link" href="/#contact">Contact</a>
+          <a class="nav-link" href="/">home</a>
+          <a class="nav-link" href="/#about">about</a>
+          <a class="nav-link" href="/#projects">projects</a>
+          <a class="nav-link" href="/#stack">stack</a>
+          <a class="nav-link" href="/#contact">contact</a>
         </nav>
 
-        <a class="masthead__blog" href="${blogLink}" aria-label="وبلاگ من" aria-current="page" dir="rtl" lang="fa">
-          <svg class="masthead__blog-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 4h13v16H6a2 2 0 0 1-2-2Z"></path>
-            <path d="M17 8h3v10a2 2 0 0 1-2 2h-1"></path>
-            <path d="M7 8h7M7 12h7M7 16h4"></path>
-          </svg>
-          <span class="masthead__blog-label">وبلاگ من</span>
-        </a>
+        <a class="masthead__blog" href="${blogLink}" aria-label="وبلاگ من" aria-current="page" dir="rtl" lang="fa">وبلاگ من</a>
 
         <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navPanel"
           aria-label="Open menu">
-          <span class="nav-toggle__label" id="navToggleLabel">Menu</span>
-          <span class="nav-toggle__icon" aria-hidden="true">
-            <span></span>
-            <span></span>
-          </span>
+          <span class="nav-toggle__label" id="navToggleLabel">[ menu ]</span>
         </button>
       </div>
     </div>
 
     <div class="nav-panel" id="navPanel">
       <nav class="container nav-panel__inner" aria-label="Mobile">
-        <a class="nav-panel__link" href="/#about"><span aria-hidden="true">01</span>About</a>
-        <a class="nav-panel__link" href="/#stack"><span aria-hidden="true">02</span>Stack</a>
-        <a class="nav-panel__link" href="/#projects"><span aria-hidden="true">03</span>Projects</a>
-        <a class="nav-panel__link" href="/#github"><span aria-hidden="true">04</span>GitHub</a>
-        <a class="nav-panel__link" href="/#contact"><span aria-hidden="true">05</span>Contact</a>
+        <a class="nav-panel__link" href="/">home</a>
+        <a class="nav-panel__link" href="/#about">about</a>
+        <a class="nav-panel__link" href="/#projects">projects</a>
+        <a class="nav-panel__link" href="/#stack">stack</a>
+        <a class="nav-panel__link" href="/#contact">contact</a>
         <a class="nav-panel__link nav-panel__link--blog" href="${blogLink}" lang="fa" dir="rtl" aria-current="page">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 4h13v16H6a2 2 0 0 1-2-2Z"></path>
-            <path d="M17 8h3v10a2 2 0 0 1-2 2h-1"></path>
-            <path d="M7 8h7M7 12h7M7 16h4"></path>
-          </svg>
-          <span>وبلاگ من</span>
+          وبلاگ من
         </a>
       </nav>
       <div class="container nav-panel__footer">
@@ -116,7 +94,7 @@ function footer(site) {
       <div class="footer__brand">
         <p class="footer__name">${SITE_NAME}</p>
         <p class="footer__desc">
-          Backend developer working with Go and Python. Interested in Linux, automation,
+          Aspiring DevOps Engineer working with Go and Python. Interested in Linux, automation,
           DevOps and open source.
         </p>
         <ul class="footer__social" aria-label="Elsewhere">
@@ -127,11 +105,11 @@ function footer(site) {
       <nav class="footer__col" aria-label="Footer navigation">
         <p class="footer__label">Sections</p>
         <ul class="footer__links">
-          <li><a href="/#about">About</a></li>
-          <li><a href="/#stack">Stack</a></li>
-          <li><a href="/#projects">Projects</a></li>
-          <li><a href="/#github">GitHub</a></li>
-          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/">home</a></li>
+          <li><a href="/#about">about</a></li>
+          <li><a href="/#projects">projects</a></li>
+          <li><a href="/#stack">stack</a></li>
+          <li><a href="/#contact">contact</a></li>
           <li><a href="${BLOG_BASE}/" lang="fa" dir="rtl" aria-current="page">وبلاگ من</a></li>
         </ul>
       </nav>
@@ -140,7 +118,7 @@ function footer(site) {
         <p class="footer__label">Contact</p>
         <a class="footer__email" href="mailto:${escapeHtml(email)}" dir="ltr">${escapeHtml(email)}</a>
         <p class="footer__note">Open to collaboration.</p>
-        ${donate ? `<a class="footer__support" href="${escapeHtml(donate)}" target="_blank" rel="noopener noreferrer" dir="rtl" lang="fa">حمایت مالی <span aria-hidden="true">←</span></a>` : ''}
+        ${donate ? `<a class="footer__support" href="${escapeHtml(donate)}" target="_blank" rel="noopener noreferrer" dir="rtl" lang="fa">حمایت مالی</a>` : ''}
       </div>
     </div>
 
@@ -187,7 +165,7 @@ ${canonicalTags}  <meta property="og:type" content="${ogType}">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="${escapeHtml(pageTitle)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="theme-color" content="#0e1116">
+  <meta name="theme-color" content="#0D0F0E">
 
   <link rel="icon" type="image/jpeg" href="/favicon.jpeg">
   <link rel="preload" href="/assets/fonts/Arad-VF.woff2" as="font" type="font/woff2" crossorigin>
@@ -203,7 +181,6 @@ ${canonicalTags}  <meta property="og:type" content="${ogType}">
       .reveal {
         opacity: 1 !important;
         transform: none !important;
-        filter: none !important;
       }
     </style>
   </noscript>
@@ -212,7 +189,6 @@ ${canonicalTags}  <meta property="og:type" content="${ogType}">
 ${extraHeadHtml}</head>
 
 <body data-page="${isHome ? 'blog-home' : 'blog-post'}">
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 ${masthead()}
 

@@ -5,17 +5,17 @@
    ========================================================================== */
 
 :root {
-  --code-bg: #12161d;
-  --code-inline-bg: #1b212a;
-  --code-inline-border: #38424f;
+  --code-bg: #101411;
+  --code-inline-bg: #141815;
+  --code-inline-border: #29332c;
 
-  --hl-keyword: #9ec9b7;
-  --hl-string: #c5d8cf;
-  --hl-title: #e8edf2;
-  --hl-comment: #707b88;
-  --hl-number: #b9c6d2;
-  --hl-variable: #a5b3c0;
-  --hl-type: #b9d8ca;
+  --hl-keyword: #a3be8c;
+  --hl-string: #d8ded8;
+  --hl-title: #d8ded8;
+  --hl-comment: #858f87;
+  --hl-number: #a3be8c;
+  --hl-variable: #d8ded8;
+  --hl-type: #a3be8c;
 }
 
 main[dir="rtl"] {
@@ -809,8 +809,8 @@ main[dir="rtl"] {
    -------------------------------------------------------------------------- */
 
 :root {
-  --radius: 8px;
-  --radius-sm: 5px;
+  --radius: 0px;
+  --radius-sm: 0px;
 }
 
 main[dir="rtl"] h1,

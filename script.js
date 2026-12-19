@@ -2,13 +2,13 @@
   'use strict';
 
   const masthead = document.querySelector('.masthead');
-  const progressBar = document.getElementById('scrollProgress');
   const navToggle = document.getElementById('navToggle');
   const navToggleLabel = document.getElementById('navToggleLabel');
   const navPanel = document.getElementById('navPanel');
   const toast = document.getElementById('toast');
   const toastText = document.getElementById('toastText');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isBlogPage = Boolean(document.body.dataset.page);
 
   /* ------------------------------------------------------------------------
      Mobile navigation
@@ -25,7 +25,7 @@
     navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 
     if (navToggleLabel) {
-      navToggleLabel.textContent = open ? 'Close' : 'Menu';
+      navToggleLabel.textContent = open ? '[ close ]' : '[ menu ]';
     }
 
     document.body.classList.toggle('menu-open', open);
@@ -71,21 +71,21 @@
   }
 
   /* ------------------------------------------------------------------------
-     Scroll spy
+     Scroll spy (homepage only) and masthead state
      ------------------------------------------------------------------------ */
 
-  const sectionIds = ['about', 'stack', 'projects', 'github', 'contact'];
+  const sectionIds = ['about', 'projects', 'stack', 'contact'];
   const sections = sectionIds
     .map(id => document.getElementById(id))
     .filter(Boolean);
   const navLinks = document.querySelectorAll('.nav-link, .nav-panel__link');
 
   const updateActiveLink = () => {
-    if (!sections.length) return;
+    if (isBlogPage || !sections.length) return;
 
-    const mastheadHeight = masthead ? masthead.getBoundingClientRect().height : 76;
-    const threshold = mastheadHeight + 72;
-    let current = '';
+    const mastheadHeight = masthead ? masthead.getBoundingClientRect().height : 60;
+    const threshold = mastheadHeight + 96;
+    let current = window.scrollY < 24 ? 'top' : '';
 
     sections.forEach(section => {
       if (section.getBoundingClientRect().top <= threshold) {
@@ -99,7 +99,8 @@
     if (atBottom) current = 'contact';
 
     navLinks.forEach(link => {
-      if (current && link.getAttribute('href') === `#${current}`) {
+      const href = link.getAttribute('href');
+      if (current && href === `#${current}`) {
         link.setAttribute('aria-current', 'true');
       } else {
         link.removeAttribute('aria-current');
@@ -107,14 +108,7 @@
     });
   };
 
-  const updateScrollChrome = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-
-    if (progressBar) {
-      progressBar.style.transform = `scaleX(${progress})`;
-    }
-
+  const updateMasthead = () => {
     if (masthead) {
       masthead.classList.toggle('is-scrolled', window.scrollY > 8);
     }
@@ -128,7 +122,7 @@
 
     window.requestAnimationFrame(() => {
       updateActiveLink();
-      updateScrollChrome();
+      updateMasthead();
       scrollTicking = false;
     });
   };
@@ -136,7 +130,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
   updateActiveLink();
-  updateScrollChrome();
+  updateMasthead();
 
   /* ------------------------------------------------------------------------
      Reveal on scroll
@@ -157,21 +151,21 @@
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -6% 0px'
-      }
+        threshold: 0.08,
+        rootMargin: '0px 0px -4% 0px',
+      },
     );
 
     revealItems.forEach((item, index) => {
-      if (!item.closest('.hero') && !item.style.getPropertyValue('--reveal-delay')) {
-        item.style.setProperty('--reveal-delay', `${(index % 4) * 65}ms`);
+      if (!item.style.getPropertyValue('--reveal-delay')) {
+        item.style.setProperty('--reveal-delay', `${(index % 4) * 45}ms`);
       }
       observer.observe(item);
     });
   }
 
   /* ------------------------------------------------------------------------
-     Toast + copy email
+     Toast and clipboard helper
      ------------------------------------------------------------------------ */
 
   let toastTimer;
@@ -219,6 +213,10 @@
     return copied;
   };
 
+  /* ------------------------------------------------------------------------
+     Copy email
+     ------------------------------------------------------------------------ */
+
   document.querySelectorAll('[data-copy]').forEach(button => {
     const label = button.querySelector('.copy-btn__label');
     const defaultLabel = label ? label.textContent : '';
@@ -238,7 +236,7 @@
       button.classList.add('copied');
       button.setAttribute('aria-label', 'Email address copied');
 
-      if (label) label.textContent = 'Copied';
+      if (label) label.textContent = 'copied';
       showToast('Email copied to clipboard');
 
       window.clearTimeout(resetTimer);
@@ -260,7 +258,7 @@
     try {
       shamsiDate.textContent = new Intl.DateTimeFormat('fa-IR', {
         calendar: 'persian',
-        dateStyle: 'long'
+        dateStyle: 'long',
       }).format(new Date());
     } catch {
       shamsiDate.textContent = new Date().toLocaleDateString('fa-IR');
@@ -274,8 +272,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Blog code blocks — copy buttons (Markdown renderer adds .code-block).
-     Uses the same clipboard helper as the email copy button above.
+     Blog code blocks — copy buttons (Markdown renderer adds .code-block)
      ------------------------------------------------------------------------ */
 
   const COPY_LABELS = {
@@ -300,7 +297,7 @@
     }
   };
 
-  document.querySelectorAll('.code-block').forEach((block) => {
+  document.querySelectorAll('.code-block').forEach(block => {
     const toolbar = block.querySelector('.code-toolbar');
     const code = block.querySelector('code');
 
